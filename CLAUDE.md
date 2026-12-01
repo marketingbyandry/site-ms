@@ -33,3 +33,5 @@ Avant de produire un rendu visuel (mockup, campagne, direction artistique), fair
 
 ## Blocs partagés (partials)
 Les blocs répétés sur toutes les pages (bouton flottant, réassurance CTA, bandeau contact) ne s'éditent jamais page par page : modifier `partials/*.html` ou les variables de `data/site.json` (ex. `delai`), puis lancer `npm run build:partials`. Un test échoue si une page est désynchronisée ou si un délai de réponse annoncé dans le texte diffère de `data/site.json`.
+
+@docs/learnings/RESUME.md
