@@ -27,7 +27,7 @@ test('b2c.html cable Tally.openPopup sur onTallySubmit', () => {
 // aucun lead_submitted n'etait jamais remonte). L'envoi doit etre immediat.
 const BEACON_PATTERN = /capture\('lead_submitted',[^)]*\},\s*\{\s*send_instantly:\s*true,\s*transport:\s*'sendBeacon'\s*\}\)/;
 
-for (const file of ['b2b.html', 'b2c.html', 'ms-strategy-landing-2.html']) {
+for (const file of ['b2b.html', 'b2c.html', 'ms-strategy-landing-2.html', 'reduire-facture-energie-entreprise.html']) {
   test(`${file} envoie lead_submitted immediatement (avant la redirection Tally)`, () => {
     const html = readFileSync(file, 'utf8');
     assert.match(html, BEACON_PATTERN, `lead_submitted doit utiliser send_instantly + sendBeacon dans ${file}`);

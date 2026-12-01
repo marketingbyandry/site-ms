@@ -34,3 +34,8 @@ test('ms-strategy-landing-2.html cable window.msCamp sur hiddenFields.camp', () 
     "openTallyForm() dans ms-strategy-landing-2.html ne transmet plus le code de campagne a Tally"
   );
 });
+
+test('reduire-facture-energie-entreprise.html cable window.msCamp sur hiddenFields.camp', () => {
+  const html = readFileSync('reduire-facture-energie-entreprise.html', 'utf8');
+  assert.match(html, CAMP_FIELD_PATTERN, "openTallyForm() ne transmet plus le code de campagne a Tally");
+});
