@@ -19,6 +19,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Calculateur d'économies réalisables · M&S Strategy</title>
 <meta name="description" content="Estimez en quelques clics les économies possibles sur votre contrat gaz ou électricité, avant une étude gratuite et personnalisée avec M&S Strategy.">
 <link rel="canonical" href="https://cabinetms.fr/ms-strategy-calculateur.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="M&S Strategy">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Calculateur d'économies réalisables · M&S Strategy">
+<meta property="og:description" content="Estimez en quelques clics les économies possibles sur votre contrat gaz ou électricité, avant une étude gratuite et personnalisée avec M&S Strategy.">
+<meta property="og:url" content="https://cabinetms.fr/ms-strategy-calculateur.html">
+<meta property="og:image" content="https://cabinetms.fr/assets/ms-strategy-logo.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -602,7 +610,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="inputs-grid">
     <div class="input-group">
-      <label class="input-label">Consommation annuelle</label>
+      <label class="input-label" for="input-conso">Consommation annuelle</label>
       <div class="input-wrap">
         <input type="number" class="input-field" id="input-conso"
           placeholder="ex: 350" min="10" max="100000" step="10">
@@ -612,7 +620,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="input-group">
-      <label class="input-label">Prix actuel au MWH</label>
+      <label class="input-label" for="input-price">Prix actuel au MWh</label>
       <div class="input-wrap">
         <input type="number" class="input-field" id="input-price"
           placeholder="ex: 110" min="30" max="500" step="1">
@@ -622,7 +630,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="input-group">
-      <label class="input-label">Puissance souscrite</label>
+      <label class="input-label" for="input-kva">Puissance souscrite</label>
       <div class="input-wrap">
         <input type="number" class="input-field" id="input-kva"
           placeholder="ex: 36" min="3" max="999" step="1">
@@ -632,20 +640,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="input-group">
-      <label class="input-label">Dernier renouvellement</label>
+      <label class="input-label" for="input-renewal-date">Dernier renouvellement</label>
       <div class="input-wrap">
         <input type="date" class="input-field" id="input-renewal-date">
       </div>
       <span class="input-hint">Date de signature de votre contrat actuel</span>
     </div>
 
-    <select class="sector-select" id="input-engaged">
+    <select class="sector-select" id="input-engaged" aria-label="Êtes-vous engagé jusqu'à l'échéance ?">
       <option value="">Êtes-vous engagé jusqu'à l'échéance ?</option>
       <option value="oui">Oui, je suis engagé jusqu'à l'échéance</option>
       <option value="non">Non, sans engagement</option>
     </select>
 
-    <select class="sector-select" id="input-sector">
+    <select class="sector-select" id="input-sector" aria-label="Votre secteur d'activité">
       <option value="">Votre secteur (affine le calcul)</option>
       <option value="industrie">Industrie / Logistique</option>
       <option value="restauration">Restauration / CHR</option>
@@ -661,11 +669,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Months remaining slider -->
   <div class="slider-group">
     <div class="slider-row">
-      <span class="slider-label">Mois avant votre échéance de contrat</span>
+      <span class="slider-label" id="input-months-label">Mois avant votre échéance de contrat</span>
       <span class="slider-value"><span id="slider-val">12</span> <span class="slider-value-unit">mois</span></span>
     </div>
     <div class="slider-track">
-      <input type="range" id="input-months" min="1" max="36" value="12" step="1">
+      <input type="range" id="input-months" aria-labelledby="input-months-label" min="1" max="36" value="12" step="1">
     </div>
     <div class="slider-ticks">
       <span class="slider-tick-label danger">J−1<br>critique</span>
