@@ -106,8 +106,11 @@ a{text-decoration:none;color:inherit}
 /* ─── FAQ SEO ─────────────────────────── */
 .faq-section{padding:7rem 5vw;max-width:860px;margin:0 auto}
 .faq-section h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(1.4rem,3vw,2.2rem);color:var(--cream);margin-bottom:2.5rem;line-height:1.1}
-.faq-item{border-bottom:1px solid rgba(43,181,200,.1);padding:1.3rem 0;cursor:pointer}
-.faq-q{display:flex;justify-content:space-between;align-items:center;font-family:'Satoshi',sans-serif;font-weight:700;font-size:.96rem;color:var(--cream)}
+.faq-item{border-bottom:1px solid rgba(43,181,200,.1);padding:1.3rem 0}
+.compare-top h3{font-size:16px;font-weight:500;font-family:'Satoshi',sans-serif}
+.compare-top .cell:first-child h3{opacity:0}
+.faq-q:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.faq-q{background:none;border:0;width:100%;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Satoshi',sans-serif;font-weight:700;font-size:.96rem;color:var(--cream)}
 .faq-arr{font-size:.95rem;color:var(--teal-light);transition:transform .25s}
 .faq-item.open .faq-arr{transform:rotate(180deg)}
 .faq-a{font-size:.91rem;color:var(--muted);line-height:1.72;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
@@ -154,7 +157,7 @@ a{text-decoration:none;color:inherit}
 }
 
 </style>
-<link rel="canonical" href="https://cabinetms.fr/reduire-facture-energie-entreprise.html">
+<meta name="robots" content="noindex, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="M&S Strategy">
 <meta property="og:locale" content="fr_FR">
@@ -168,7 +171,7 @@ a{text-decoration:none;color:inherit}
   "@context": "https://schema.org",
   "@type": "WebPage",
   "@id": "https://cabinetms.fr/reduire-facture-energie-entreprise.html",
-  "name": "Réduire sa facture d'électricité et de gaz : étude gratuite pour entreprises | M&amp;S Strategy",
+  "name": "Réduire sa facture d'électricité et de gaz : étude gratuite pour entreprises | M&S Strategy",
   "url": "https://cabinetms.fr/reduire-facture-energie-entreprise.html",
   "inLanguage": "fr",
   "about": {"@id": "https://cabinetms.fr/reduire-facture-energie-entreprise.html#service"},
@@ -354,21 +357,21 @@ a{text-decoration:none;color:inherit}
 </section>
 
 <!-- SECTORS -->
-<p class="cases-note">Moyennes constatées sur l'ensemble de nos clients, non garanties : le résultat dépend de votre profil. <a href="resultats.html">Voir nos résultats</a></p>
+<p class="cases-note">Cas clients anonymisés, non représentatifs et non garantis : le résultat dépend de votre profil. <a href="resultats.html">Voir nos résultats</a></p>
 
 <section class="compare-section" style="padding:6rem 5vw;max-width:900px;margin:0 auto">
   <h2 class="sh2 reveal" style="margin-bottom:2rem;text-align:center">Sans courtier, contre avec M&amp;S Strategy</h2>
   <div class="compare reveal d1">
     <div class="compare-top">
       <div class="cell"></div>
-      <div class="cell"><h4>Seul face au fournisseur</h4></div>
-      <div class="cell brand"><h4>Avec M&amp;S Strategy</h4></div>
+      <div class="cell"><h3>Seul face au fournisseur</h3></div>
+      <div class="cell brand"><h3>Avec M&amp;S Strategy</h3></div>
     </div>
     <div class="compare-row"><div class="cell">Mise en concurrence des offres</div><div class="cell"><span class="mark bad">✕</span></div><div class="cell"><span class="mark ok">✓</span></div></div>
     <div class="compare-row"><div class="cell">Suivi des marchés de gros</div><div class="cell"><span class="mark bad">✕</span></div><div class="cell"><span class="mark ok">✓</span></div></div>
     <div class="compare-row"><div class="cell">Interlocuteur dédié</div><div class="cell"><span class="mark bad">✕</span></div><div class="cell"><span class="mark ok">✓</span></div></div>
     <div class="compare-row"><div class="cell">Alerte avant échéance de contrat</div><div class="cell"><span class="mark bad">✕</span></div><div class="cell"><span class="mark ok">✓</span></div></div>
-    <div class="compare-row"><div class="cell">Coût du service</div><div class="cell">Temps interne</div><div class="cell">Sur économies réalisées</div></div>
+    <div class="compare-row"><div class="cell">Coût du service</div><div class="cell">Temps interne</div><div class="cell">Gratuit (commission versée par le fournisseur)</div></div>
   </div>
 </section>
 
@@ -408,28 +411,28 @@ a{text-decoration:none;color:inherit}
 <section class="faq-section">
   <h2 class="reveal">Questions fréquentes</h2>
 
-  <div class="faq-item reveal" onclick="faq(this)">
-    <div class="faq-q">Le service est-il vraiment gratuit pour mon entreprise ? <span class="faq-arr">↓</span></div>
+  <div class="faq-item reveal">
+    <button type="button" class="faq-q" aria-expanded="false" onclick="faq(this.parentNode)">Le service est-il vraiment gratuit pour mon entreprise ? <span class="faq-arr" aria-hidden="true">↓</span></button>
     <div class="faq-a">Oui. M&amp;S Strategy est rémunéré par les fournisseurs via une commission standardisée intégrée au contrat. Vous ne payez rien, que vous signiez ou non à l'issue de notre étude.</div>
   </div>
 
-  <div class="faq-item reveal" onclick="faq(this)">
-    <div class="faq-q">Les économies sont-elles garanties ? <span class="faq-arr">↓</span></div>
+  <div class="faq-item reveal">
+    <button type="button" class="faq-q" aria-expanded="false" onclick="faq(this.parentNode)">Les économies sont-elles garanties ? <span class="faq-arr" aria-hidden="true">↓</span></button>
     <div class="faq-a">Non. Les 19 % sont une moyenne constatée sur l'ensemble de nos clients. Le résultat exact dépend de votre profil de consommation, de votre contrat actuel et du timing de la négociation : c'est l'objet de l'étude gratuite.</div>
   </div>
 
-  <div class="faq-item reveal" onclick="faq(this)">
-    <div class="faq-q">Puis-je vous solliciter si mon contrat est encore en cours ? <span class="faq-arr">↓</span></div>
+  <div class="faq-item reveal">
+    <button type="button" class="faq-q" aria-expanded="false" onclick="faq(this.parentNode)">Puis-je vous solliciter si mon contrat est encore en cours ? <span class="faq-arr" aria-hidden="true">↓</span></button>
     <div class="faq-a">Oui. Nous analysons votre situation dès maintenant pour identifier votre fenêtre de négociation optimale (12 à 24 mois avant échéance) et anticiper votre renouvellement dans les meilleures conditions.</div>
   </div>
 
-  <div class="faq-item reveal" onclick="faq(this)">
-    <div class="faq-q">Mon entreprise a plusieurs sites, est-ce gérable ? <span class="faq-arr">↓</span></div>
+  <div class="faq-item reveal">
+    <button type="button" class="faq-q" aria-expanded="false" onclick="faq(this.parentNode)">Mon entreprise a plusieurs sites, est-ce gérable ? <span class="faq-arr" aria-hidden="true">↓</span></button>
     <div class="faq-a">Oui, c'est même l'un de nos points forts. Nous consolidons les volumes de vos différents sites pour renforcer votre pouvoir de négociation face aux fournisseurs, tout en gardant la possibilité de conditions différenciées site par site si nécessaire.</div>
   </div>
 
-  <div class="faq-item reveal" onclick="faq(this)">
-    <div class="faq-q">Combien de temps prend une étude ? <span class="faq-arr">↓</span></div>
+  <div class="faq-item reveal">
+    <button type="button" class="faq-q" aria-expanded="false" onclick="faq(this.parentNode)">Combien de temps prend une étude ? <span class="faq-arr" aria-hidden="true">↓</span></button>
     <div class="faq-a">Vous recevez un premier retour sous 24h après réception de votre facture. Le délai complet, jusqu'à la signature, dépend de la complexité de votre dossier.</div>
   </div>
 </section>
@@ -492,8 +495,8 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
 function faq(el) {
   const open = el.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-  if (!open) el.classList.add('open');
+  document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.firstElementChild.setAttribute('aria-expanded', 'false'); });
+  if (!open) { el.classList.add('open'); el.firstElementChild.setAttribute('aria-expanded', 'true'); }
 }
 
 /* ════════════════════════════════════════
