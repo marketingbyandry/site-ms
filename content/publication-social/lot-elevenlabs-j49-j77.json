@@ -1,0 +1,158 @@
+{
+  "lot": "ElevenLabs J49-J77 : clips Instagram et photos locales Facebook",
+  "cree": "2026-12-02",
+  "flow_elevenlabs": "0SjWAhAkAgw3kUI50CUu",
+  "regle": "1 génération vidéo (5 plans de 3 s) + 1 génération image (grille 2x2), recoupées ensuite. Mains seulement, aucun visage, aucun texte généré : textes ajoutés en surimpression. Les fichiers existants ne sont pas écrasés : suffixe _el.",
+  "items": [
+    {
+      "jour": 49,
+      "date": "2026-12-02",
+      "plateforme": "instagram",
+      "slide": 1,
+      "besoin": "clip : la case 2 du calendrier de l'Avent qui s'ouvre",
+      "source": "video plan 1",
+      "statut": "a_valider",
+      "fichiers": [
+        "videos/2026-12-02/j49_ig_clip_el_4x5.mp4",
+        "videos/2026-12-02/j49_ig_clip_el_1x1.mp4",
+        "videos/2026-12-02/j49_ig_clip_el_9x16.mp4"
+      ],
+      "usage": "slide 1 du carrousel Instagram : prendre le 4x5 (même ratio que les slides 1080x1350)"
+    },
+    {
+      "jour": 56,
+      "date": "2026-12-09",
+      "plateforme": "instagram",
+      "slide": 1,
+      "besoin": "clip : thermomètre extérieur qui descend sous zéro",
+      "source": "video plan 2",
+      "statut": "a_valider",
+      "fichiers": [
+        "videos/2026-12-09/j56_ig_clip_el_4x5.mp4",
+        "videos/2026-12-09/j56_ig_clip_el_1x1.mp4",
+        "videos/2026-12-09/j56_ig_clip_el_9x16.mp4"
+      ],
+      "usage": "slide 1 du carrousel Instagram : prendre le 4x5 (même ratio que les slides 1080x1350)"
+    },
+    {
+      "jour": 63,
+      "date": "2026-12-16",
+      "plateforme": "instagram",
+      "slide": 1,
+      "besoin": "clip : mètre ruban qui se déroule dans une surface de vente",
+      "source": "video plan 3",
+      "statut": "a_valider",
+      "fichiers": [
+        "videos/2026-12-16/j63_ig_clip_el_4x5.mp4",
+        "videos/2026-12-16/j63_ig_clip_el_1x1.mp4",
+        "videos/2026-12-16/j63_ig_clip_el_9x16.mp4"
+      ],
+      "usage": "slide 1 du carrousel Instagram : prendre le 4x5 (même ratio que les slides 1080x1350)"
+    },
+    {
+      "jour": 70,
+      "date": "2026-12-23",
+      "plateforme": "instagram",
+      "slide": 1,
+      "besoin": "clip : facture photographiée au téléphone",
+      "source": "video plan 4",
+      "statut": "a_valider",
+      "fichiers": [
+        "videos/2026-12-23/j70_ig_clip_el_4x5.mp4",
+        "videos/2026-12-23/j70_ig_clip_el_1x1.mp4",
+        "videos/2026-12-23/j70_ig_clip_el_9x16.mp4"
+      ],
+      "usage": "slide 1 du carrousel Instagram : prendre le 4x5 (même ratio que les slides 1080x1350)"
+    },
+    {
+      "jour": 77,
+      "date": "2026-12-30",
+      "plateforme": "instagram",
+      "slide": 2,
+      "besoin": "clip : mains qui décrochent le calendrier de l'Avent du mur",
+      "source": "video plan 5",
+      "statut": "a_valider",
+      "fichiers": [
+        "videos/2026-12-30/j77_ig_clip_el_4x5.mp4",
+        "videos/2026-12-30/j77_ig_clip_el_1x1.mp4",
+        "videos/2026-12-30/j77_ig_clip_el_9x16.mp4"
+      ],
+      "usage": "slide 2 du carrousel Instagram : prendre le 4x5 (même ratio que les slides 1080x1350)"
+    },
+    {
+      "jour": 52,
+      "date": "2026-12-05",
+      "plateforme": "facebook",
+      "besoin": "photo : réserve de boutique, lumière allumée, personne dedans",
+      "source": "grille haut-gauche",
+      "statut": "a_valider",
+      "fichiers": [
+        "visuels/2026-12-05/j52_facebook_el.jpg",
+        "visuels/2026-12-05/j52_facebook_el_1x1.jpg",
+        "visuels/2026-12-05/j52_facebook_el_9x16.jpg"
+      ],
+      "usage": "remplace l'illustration j52_facebook.jpg (conservée) : prendre le 4:5"
+    },
+    {
+      "jour": 59,
+      "date": "2026-12-12",
+      "plateforme": "facebook",
+      "besoin": "photo : boutique illuminée un dimanche de décembre (panneau ajouté en surimpression)",
+      "source": "grille haut-droite",
+      "statut": "a_valider",
+      "fichiers": [
+        "visuels/2026-12-12/j59_facebook_el.jpg",
+        "visuels/2026-12-12/j59_facebook_el_1x1.jpg",
+        "visuels/2026-12-12/j59_facebook_el_9x16.jpg"
+      ],
+      "usage": "remplace l'illustration j59_facebook.jpg (conservée) : prendre le 4:5"
+    },
+    {
+      "jour": 66,
+      "date": "2026-12-19",
+      "plateforme": "facebook",
+      "besoin": "photo : compteur électrique dans le local technique d'une boutique",
+      "source": "grille bas-gauche",
+      "statut": "a_valider",
+      "fichiers": [
+        "visuels/2026-12-19/j66_facebook_el.jpg",
+        "visuels/2026-12-19/j66_facebook_el_1x1.jpg",
+        "visuels/2026-12-19/j66_facebook_el_9x16.jpg"
+      ],
+      "usage": "remplace l'illustration j66_facebook.jpg (conservée) : prendre le 4:5"
+    },
+    {
+      "jour": 73,
+      "date": "2026-12-26",
+      "plateforme": "facebook",
+      "besoin": "photo : commerçant qui fait l'inventaire, carnet à la main (mains seulement)",
+      "source": "grille bas-droite",
+      "statut": "a_valider",
+      "fichiers": [
+        "visuels/2026-12-26/j73_facebook_el.jpg",
+        "visuels/2026-12-26/j73_facebook_el_1x1.jpg",
+        "visuels/2026-12-26/j73_facebook_el_9x16.jpg"
+      ],
+      "usage": "remplace l'illustration j73_facebook.jpg (conservée) : prendre le 4:5"
+    }
+  ],
+  "cout_credits": {
+    "video_kling_3_pro_15s_1080p": 10180,
+    "image_seedream_5_5_2560x3200": 196,
+    "total": 10376
+  },
+  "sources": {
+    "video": "visuels/elevenlabs/kling_rushes_j49-j77.mp4",
+    "image": "visuels/elevenlabs/grille_seedream_j52-j73.jpg",
+    "scripts": [
+      "visuels/elevenlabs/decoupe_rushes.sh",
+      "visuels/elevenlabs/decoupe_photos.py"
+    ]
+  },
+  "limites": [
+    "Images IA photoréalistes, pas des photos locales réelles : sans visage ni marque, Meta peut les étiqueter « IA ».",
+    "J56 : graduations du cadran inventées par le modèle (charabia), clip inversé pour que l'aiguille descende.",
+    "J70 : feuille de facture floutée (pseudo-texte du modèle).",
+    "J59 : « Ouvert ce dimanche » écrit en surimpression sur l'ardoise vierge."
+  ]
+}
