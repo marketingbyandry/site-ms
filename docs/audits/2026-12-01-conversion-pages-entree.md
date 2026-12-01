@@ -28,7 +28,7 @@ La base est saine : un seul H1 par page, canonical présents, aucun lien interne
 | index.html | Title de 90 caractères, coupé dans Google | Moyenne | **Proposé** (positionnement, page déjà classée) : « Courtier en énergie indépendant depuis 2012 · M&S Strategy » (57 car.) |
 | index.html | H1 de 120 caractères, trois idées empilées | Moyenne | **Proposé** : garder « Cabinet d'expertise en négociation d'énergie » en H1, le reste en sous-titre |
 | index.html | Description 163 car. | Basse | **Appliqué** : 153 car., même promesse |
-| b2b.html | Description 162 car. | Basse | **Appliqué** : 153 car., « résultat sous 24h » conservé |
+| b2b.html | Description 162 car. | Basse | **Appliqué** : 154 car., « résultat sous 24h » conservé |
 | b2c.html | Description 165 car., title 72 car. | Basse | Description **appliquée** (155 car.) ; title **proposé** : « Courtier en énergie pour particuliers · M&S Strategy » |
 | b2c.html | Pas de données structurées `Service` (b2b en a une) | Moyenne | **Appliqué** : `Service` + `PeopleAudience`, rattaché à `#organization` |
 | calculateur, comment-ca-marche | Pas de balises Open Graph : partage social sans aperçu | Basse | **Appliqué** : og:title/description/url/image reprenant les valeurs existantes |
