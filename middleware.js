@@ -10,6 +10,7 @@ export const config = {
     '/comment-ca-marche.html',
     '/resultats.html',
     '/ms-strategy-landing-2.html',
+    '/reduire-facture-energie-entreprise.html',
     '/ms-strategy-calculateur.html',
     '/c/:slug*',
     '/approbation',
