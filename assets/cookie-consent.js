@@ -80,7 +80,7 @@
       clearStorage('ph_');
     }
     if (!consent.marketing) {
-      clearCookies(['_fbp', '_fbc']);
+      clearCookies(['_fbp', '_fbc', '_fbleid']);
       clearStorage('lastExternalReferrer'); // posé par le Pixel Meta
     }
   }
@@ -98,6 +98,8 @@
     setCookie(COOKIE_NAME, JSON.stringify(consent), COOKIE_MAX_AGE_DAYS);
     stopRefused(consent);
     clearRefused(consent);
+    // Nouvel accord : lève l'opt-out laissé par un retrait, sinon PostHog resterait muet.
+    if (analytics) clearStorage('__ph_opt_in_out_');
 
     // Un retrait recharge la page, qui repart avec les seules catégories encore
     // acceptées (pas de boucle : rien n'est retiré au chargement). `gtm.js`
@@ -108,8 +110,6 @@
       return;
     }
 
-    // Nouvel accord : lève l'opt-out laissé par un retrait, sinon PostHog resterait muet.
-    if (analytics) clearStorage('__ph_opt_in_out_');
     if (analytics || marketing) {
       // Acceptation explicite juste maintenant : on charge tout de suite (le
       // rendu initial est déjà loin derrière, pas de raison de temporiser).

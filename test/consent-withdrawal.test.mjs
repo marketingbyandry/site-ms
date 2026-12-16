@@ -7,7 +7,7 @@ import vm from 'node:vm';
 // leurs traces disparaître, catégorie par catégorie (assets/cookie-consent.js).
 const SOURCE = readFileSync('assets/cookie-consent.js', 'utf8');
 const OPT_OUT_KEY = '__ph_opt_in_out_phc_x';
-const TRACKERS = { ph_phc_x_posthog: '1', _fbp: 'fb.1', _fbc: 'fb.2', _ga: 'GA1', ms_ref: 'ab' };
+const TRACKERS = { ph_phc_x_posthog: '1', _fbp: 'fb.1', _fbc: 'fb.2', _fbleid: 'l', _ga: 'GA1', ms_ref: 'ab' };
 
 function storage(entries) {
   const s = { ...entries };
@@ -16,7 +16,7 @@ function storage(entries) {
   return s;
 }
 
-function page({ consent, trackers = true, optedOut = false, blockedStorage = false }) {
+function page({ consent, trackers = true, optedOut = false, gtm = false, blockedStorage = false }) {
   const jar = { ...TRACKERS };
   if (consent) jar.ms_consent = encodeURIComponent(JSON.stringify(consent));
   const log = [];
@@ -45,6 +45,7 @@ function page({ consent, trackers = true, optedOut = false, blockedStorage = fal
   const sessionStorage = storage({ ph_phc_x_window_id: 'w' });
   const window = {
     __msLoadAnalyticsScript: () => log.push('load'),
+    ...(gtm && { dataLayer: [{ event: 'gtm.js' }] }),
     ...(trackers && {
       posthog: { opt_out_capturing: () => { log.push('posthog opt-out'); localStorage.setItem(OPT_OUT_KEY, '0'); } },
       fbq: (...args) => log.push('fbq ' + args.join(' '))
@@ -88,7 +89,7 @@ test("retrait de la mesure d'audience seule : le Pixel Meta n'est pas touché", 
   const p = page({ consent: ALL });
   p.save(false, true);
   assert.deepEqual(p.log, ['posthog opt-out', 'reload']);
-  assert.deepEqual(Object.keys(p.jar).sort(), ['_fbc', '_fbp', 'ms_consent', 'ms_ref']);
+  assert.deepEqual(Object.keys(p.jar).sort(), ['_fbc', '_fbleid', '_fbp', 'ms_consent', 'ms_ref']);
 });
 
 test("retrait de la publicité seule : la mesure d'audience n'est pas touchée", () => {
@@ -119,12 +120,25 @@ test('visiteur ayant déjà refusé : les traces restantes sont effacées au cha
   assert.deepEqual(Object.keys(p.jar).sort(), ['ms_consent', 'ms_ref']);
 });
 
-test("nouvel accord après un retrait : l'opt-out PostHog est levé avant de charger le bundle", () => {
+test("nouvel accord après un retrait : l'opt-out PostHog est levé", () => {
   const p = page({ consent: { analytics: false, marketing: false }, trackers: false, optedOut: true });
   assert.ok(OPT_OUT_KEY in p.localStorage);
   p.save(true, false);
   assert.ok(!(OPT_OUT_KEY in p.localStorage));
   assert.deepEqual(p.log, ['load']);
+});
+
+test("audience réacceptée en retirant la publicité : l'opt-out PostHog est levé malgré le rechargement", () => {
+  const p = page({ consent: { analytics: false, marketing: true }, trackers: false, optedOut: true });
+  p.save(true, false);
+  assert.ok(!(OPT_OUT_KEY in p.localStorage));
+  assert.deepEqual(p.log, ['reload']);
+});
+
+test('audience déjà retirée dans un autre onglet : un nouveau refus arrête GTM encore actif ici', () => {
+  const p = page({ consent: { analytics: false, marketing: false }, trackers: false, gtm: true });
+  p.reject();
+  assert.deepEqual(p.log, ['reload']);
 });
 
 test('stockage bloqué par le navigateur : le retrait aboutit quand même', () => {
