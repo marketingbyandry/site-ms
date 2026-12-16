@@ -45,28 +45,71 @@
     if (window.__msLoadAnalyticsScript) window.__msLoadAnalyticsScript(onReady);
   }
 
-  // Retrait du consentement analytics : on efface les cookies GA4 (_ga, _ga_<id>)
-  // sur l'hote et ses domaines parents, puis on recharge une seule fois si GTM
-  // tournait dans la page (le rechargement repart sans GTM : pas de boucle).
-  function stopGoogleAnalytics() {
+  // Efface les cookies dont le nom commence par un des préfixes, sur l'hôte et
+  // ses domaines parents.
+  function clearCookies(prefixes) {
     var parts = location.hostname.split('.');
     var domains = [null];
     for (var i = 0; i <= parts.length - 2; i++) domains.push(parts.slice(i).join('.'));
     document.cookie.split('; ').forEach(function (pair) {
       var name = pair.split('=')[0];
-      if (name.indexOf('_ga') !== 0) return;
+      if (!prefixes.some(function (p) { return name.indexOf(p) === 0; })) return;
       domains.forEach(function (d) {
         document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
       });
     });
-    var dl = window.dataLayer;
-    if (dl && dl.some(function (e) { return e.event === 'gtm.js'; })) location.reload();
+  }
+
+  function clearStorage(prefix) {
+    ['localStorage', 'sessionStorage'].forEach(function (area) {
+      // Le simple accès lève une exception si le navigateur bloque le stockage.
+      try {
+        Object.keys(window[area]).forEach(function (key) {
+          if (key.indexOf(prefix) === 0) window[area].removeItem(key);
+        });
+      } catch (e) {}
+    });
+  }
+
+  // Efface les traces des catégories refusées. Le préfixe `ph_` épargne
+  // volontairement `__ph_opt_in_out_*` : PostHog relit cette clé à chaque envoi,
+  // l'effacer ici laisserait repartir son $pageleave au rechargement.
+  function clearRefused(consent) {
+    if (!consent.analytics) {
+      clearCookies(['_ga', 'ph_']);
+      clearStorage('ph_');
+    }
+    if (!consent.marketing) {
+      clearCookies(['_fbp', '_fbc']);
+      clearStorage('lastExternalReferrer'); // posé par le Pixel Meta
+    }
+  }
+
+  // Coupe les traceurs déjà actifs dans la page. GTM n'a pas d'arrêt à chaud :
+  // c'est le rechargement (voir setConsent) qui l'arrête.
+  function stopRefused(consent) {
+    if (!consent.analytics && window.posthog) window.posthog.opt_out_capturing();
+    if (!consent.marketing && window.fbq) window.fbq('consent', 'revoke');
   }
 
   function setConsent(analytics, marketing) {
+    var previous = getConsent() || {};
     var consent = { analytics: analytics, marketing: marketing };
     setCookie(COOKIE_NAME, JSON.stringify(consent), COOKIE_MAX_AGE_DAYS);
-    if (!analytics) stopGoogleAnalytics();
+    stopRefused(consent);
+    clearRefused(consent);
+
+    // Un retrait recharge la page, qui repart avec les seules catégories encore
+    // acceptées (pas de boucle : rien n'est retiré au chargement). `gtm.js`
+    // couvre le retrait déjà fait dans un autre onglet.
+    var gtmRunning = window.dataLayer && window.dataLayer.some(function (e) { return e.event === 'gtm.js'; });
+    if ((previous.analytics && !analytics) || (previous.marketing && !marketing) || (gtmRunning && !analytics)) {
+      location.reload();
+      return;
+    }
+
+    // Nouvel accord : lève l'opt-out laissé par un retrait, sinon PostHog resterait muet.
+    if (analytics) clearStorage('__ph_opt_in_out_');
     if (analytics || marketing) {
       // Acceptation explicite juste maintenant : on charge tout de suite (le
       // rendu initial est déjà loin derrière, pas de raison de temporiser).
@@ -189,7 +232,10 @@
   // assets/analytics-loader.js (voir plus haut) : il ne reste ici qu'à
   // décider si le bandeau doit s'afficher — jamais si un consentement existe
   // déjà, quel qu'il soit (y compris un refus explicite).
-  if (!getConsent()) {
+  var stored = getConsent();
+  // Rattrape les traces réécrites au déchargement, ou laissées par un ancien retrait.
+  if (stored) clearRefused(stored);
+  if (!stored) {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', showBanner);
     } else {
