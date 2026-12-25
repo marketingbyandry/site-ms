@@ -413,7 +413,9 @@ a{text-decoration:none;color:inherit}
 .photo-ph-bureaux-card{background:url("assets/bureaux-photo.webp") center/cover no-repeat}
 
 /* ─── FOCUS CLAVIER (WCAG 2.4.7) : anneau sarcelle + halo blanc, lisible sur fond clair comme sombre ─── */
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #156a78;outline-offset:3px;box-shadow:0 0 0 6px #fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,video:focus-visible,iframe:focus-visible,[tabindex]:focus-visible{outline:3px solid #156a78;outline-offset:3px;box-shadow:0 0 0 6px #fff}
+/* .careers-video rogne (overflow:hidden) l'anneau de la video qu'il contient : on le porte sur le conteneur, qui ne se rogne pas lui-meme. Couvre aussi les controles natifs de la video, hors de portee du CSS. */
+.careers-video:focus-within{outline:3px solid #156a78;outline-offset:3px;box-shadow:0 0 0 6px #fff}
 </style>
 <link rel="canonical" href="https://cabinetms.fr/">
 <meta property="og:type" content="website">
