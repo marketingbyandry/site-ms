@@ -73,3 +73,7 @@ body.nav-scroll-lock{overflow:hidden}
 
 .ilink{color:var(--teal-light);text-decoration:underline;text-underline-offset:2px}
 .ilink:hover{color:var(--green)}
+
+/* ─── Lisibilité (F-262) : pas de texte utile sous 12 px, pied de page lisible ─── */
+.ticker-item,.stag,.sl,.qs,.plb,.tbadge,.flip-hint,.photo-ph .tag,.case-card .sector,.logo-ph,.mark,.akpi-l,.res-tag,.res-label,.res-mini-read,.fbot,.fct{font-size:.75rem}
+.fbot{color:var(--muted)}
