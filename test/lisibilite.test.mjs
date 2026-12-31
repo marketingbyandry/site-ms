@@ -24,5 +24,6 @@ test('le pied de page est lisible (contraste), thème clair préservé', () => {
 test('les colonnes de l’accueil et le tableau des cookies tiennent sur un écran étroit', () => {
   assert.match(css, /\.market-inner>\*,\.about-inner>\*\{min-width:0\}/);
   assert.match(css, /\.legal table\{display:block;overflow-x:auto\}/);
-  assert.match(css, /@media\(max-width:380px\)\{\.about-kpis \.akpi\{padding-left:\.75rem;padding-right:\.75rem\}\}/);
+  assert.match(css, /@media\(max-width:480px\)\{\.trow\{flex-wrap:wrap\}\.trow \.tnote\{flex:1;min-width:10rem\}\}/);
+  assert.match(css, /@media\(max-width:480px\)\{\.about-kpis \.akpi\{padding-left:\.75rem;padding-right:\.75rem\}\.about-kpis \.akpi-n\{font-size:1\.75rem\}\}/);
 });

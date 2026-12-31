@@ -79,6 +79,8 @@ body.nav-scroll-lock{overflow:hidden}
 .fbot{color:var(--muted)}
 /* La colonne ne doit pas s’élargir au-delà de l’écran à cause d’une ligne d’étiquettes. */
 .market-inner>*,.about-inner>*{min-width:0}
-@media(max-width:380px){.about-kpis .akpi{padding-left:.75rem;padding-right:.75rem}}
+@media(max-width:480px){.about-kpis .akpi{padding-left:.75rem;padding-right:.75rem}.about-kpis .akpi-n{font-size:1.75rem}}
 /* Tableau des cookies : il défile au lieu de sortir de l’écran. */
 .legal table{display:block;overflow-x:auto}
+/* Frise de l’accueil : l’étiquette passe à la ligne au lieu de sortir de l’encadré. */
+@media(max-width:480px){.trow{flex-wrap:wrap}.trow .tnote{flex:1;min-width:10rem}}
