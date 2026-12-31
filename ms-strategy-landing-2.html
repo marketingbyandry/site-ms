@@ -427,6 +427,7 @@ function msMarketingConsent() {
 }
 
 var lastTallySource = null;
+var leadPushed = false;
 
 function openTallyForm(source) {
   // Intention pour le retargeting Meta (consentement marketing uniquement).
@@ -435,6 +436,7 @@ function openTallyForm(source) {
   }
   // Funnel PostHog : window.posthog n'existe que sous consentement analytics.
   lastTallySource = source;
+  leadPushed = false;
   if (window.posthog) window.posthog.capture('tally_form_opened', { source: source });
 
   const hiddenFields = { source };
@@ -452,7 +454,25 @@ function openTallyForm(source) {
    send_instantly + sendBeacon l'expedie avant la redirection.
    RGPD : rien n'est envoye a Meta sans consentement marketing.
    ════════════════════════════════════════ */
+// generate_lead exige le consentement analytics actuel : un retrait sans rechargement
+// laisserait sinon dataLayer en place.
+function msAnalyticsConsent() {
+  var match = document.cookie.match(/(?:^|;\s*)ms_consent=([^;]*)/);
+  if (!match) return false;
+  try {
+    return JSON.parse(decodeURIComponent(match[1])).analytics === true;
+  } catch (e) {
+    return false;
+  }
+}
+
 function onTallySubmit(payload) {
+  // Une seule poussee par envoi. Sans GTM (pas de consentement), dataLayer n'existe pas.
+  // Aucune donnee personnelle : seulement la source et la campagne.
+  if (window.dataLayer && msAnalyticsConsent() && !leadPushed) {
+    leadPushed = true;
+    window.dataLayer.push({ event: 'generate_lead', source: lastTallySource, camp: window.msCamp || null });
+  }
   if (window.posthog) window.posthog.capture('lead_submitted', { source: lastTallySource }, { send_instantly: true, transport: 'sendBeacon' });
 
   if (!msMarketingConsent()) return;

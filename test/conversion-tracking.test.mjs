@@ -5,6 +5,8 @@ import vm from 'node:vm';
 import middleware, { config } from '../middleware.js';
 
 const PAGES = ['b2b.html', 'b2c.html'];
+// Pages qui ouvrent Tally, avec la source qu'elles transmettent.
+const LEAD_PAGES = { 'b2b.html': 'b2b', 'b2c.html': 'b2c', 'ms-strategy-landing-2.html': 'landing-2' };
 
 // 1. CTA « Étude gratuite » en un clic ---------------------------------------
 for (const file of PAGES) {
@@ -51,17 +53,17 @@ function runOnTallySubmit(file, { marketing, analytics = true }) {
   return { ctx, dataLayer, win };
 }
 
-for (const file of PAGES) {
+for (const [file, source] of Object.entries(LEAD_PAGES)) {
   for (const marketing of [false, true]) {
     test(`${file} : onTallySubmit pousse un seul generate_lead sans donnée perso (marketing=${marketing})`, () => {
       const { ctx, dataLayer } = runOnTallySubmit(file, { marketing });
-      ctx.openTallyForm(file.slice(0, 3));
+      ctx.openTallyForm(source);
       const payload = { fields: [{ type: 'INPUT_EMAIL', answer: { value: 'a@b.fr' } }, { type: 'INPUT_PHONE_NUMBER', answer: { value: '0600000000' } }] };
       ctx.onTallySubmit(payload);
       ctx.onTallySubmit(payload);
       const leads = dataLayer.filter((e) => e.event === 'generate_lead');
       assert.equal(leads.length, 1);
-      assert.deepEqual(JSON.parse(JSON.stringify(leads[0])), { event: 'generate_lead', source: file.slice(0, 3), camp: 'chr-e1' });
+      assert.deepEqual(JSON.parse(JSON.stringify(leads[0])), { event: 'generate_lead', source: source, camp: 'chr-e1' });
     });
   }
 
@@ -106,10 +108,30 @@ function matches(pathname) {
   });
 }
 
-test('le matcher couvre les pages SEO *.html à la racine', () => {
-  assert.ok(matches('/prix-kwh-professionnel-2026.html'));
-  assert.ok(matches('/b2b.html'));
-  assert.ok(matches('/approbation.html'));
+const MAIN_MATCHER = ['/', '/b2b.html', '/b2c.html', '/blog.html', '/comment-ca-marche.html', '/resultats.html',
+  '/ms-strategy-landing-2.html', '/ms-strategy-calculateur.html', '/c/:slug*',
+  '/approbation', '/approbation.html', '/approbation-media/:path*'];
+
+// Comme Vercel : le middleware ne tourne que sur les chemins du matcher.
+function cookiesPoses(url) {
+  const request = new Request(url, { headers: { 'user-agent': 'Mozilla/5.0' } });
+  if (!matches(new URL(url).pathname)) return '';
+  return middleware(request).headers.get('set-cookie') || '';
+}
+
+test("le middleware ne tourne sur aucun chemin de plus que sur main", () => {
+  assert.deepEqual(config.matcher, MAIN_MATCHER);
+});
+
+test('une page .html hors liste appelée avec ?ref= et ?camp= ne pose ni ms_ref ni ms_camp', () => {
+  const cookies = cookiesPoses('https://cabinetms.fr/prix-kwh-professionnel-2026.html?ref=lg&camp=chr-e1');
+  assert.doesNotMatch(cookies, /ms_ref=|ms_camp=/);
+});
+
+test('témoin : une page de la liste pose toujours ms_ref et ms_camp', () => {
+  const cookies = cookiesPoses('https://cabinetms.fr/b2b.html?ref=lg&camp=chr-e1');
+  assert.match(cookies, /ms_ref=lg/);
+  assert.match(cookies, /ms_camp=chr-e1/);
 });
 
 test('le matcher laisse passer assets, api, pagefind, sous-dossiers', () => {
@@ -118,17 +140,10 @@ test('le matcher laisse passer assets, api, pagefind, sous-dossiers', () => {
   }
 });
 
-test("camp sur une page SEO : cookie posé et URL nettoyée", () => {
-  const res = middleware(new Request('https://cabinetms.fr/prix-kwh-professionnel-2026.html?camp=chr-e1&utm_source=x', { headers: { 'user-agent': 'Mozilla/5.0' } }));
-  assert.equal(res.status, 302);
-  assert.equal(res.headers.get('location'), 'https://cabinetms.fr/prix-kwh-professionnel-2026.html?utm_source=x');
-  assert.match(res.headers.get('set-cookie'), /ms_camp=chr-e1/);
-});
-
-for (const file of PAGES) {
+for (const [file, source] of Object.entries(LEAD_PAGES)) {
   test(`${file} : consentement analytics retiré (cookie analytics:false) => aucun generate_lead même si dataLayer existe`, () => {
     const { ctx, dataLayer } = runOnTallySubmit(file, { marketing: true, analytics: false });
-    ctx.openTallyForm(file.slice(0, 3));
+    ctx.openTallyForm(source);
     ctx.onTallySubmit({ fields: [] });
     assert.equal(dataLayer.filter((e) => e.event === 'generate_lead').length, 0);
   });
@@ -192,13 +207,11 @@ test('la politique de confidentialité décrit Google Analytics 4 (cookies _ga, 
   assert.match(html, /hors (de l'Union européenne|UE)/);
 });
 
-// ms_variant : seulement les chemins historiques
-test('une page SEO reçoit camp/ref mais pas ms_variant', () => {
-  const res = middleware(new Request('https://cabinetms.fr/prix-kwh-professionnel-2026.html', { headers: { 'user-agent': 'Mozilla/5.0' } }));
-  assert.ok(!(res.headers.get('set-cookie') || '').includes('ms_variant'));
-});
-
-test('une page historique reçoit toujours ms_variant', () => {
-  const res = middleware(new Request('https://cabinetms.fr/b2b.html', { headers: { 'user-agent': 'Mozilla/5.0' } }));
-  assert.match(res.headers.get('set-cookie') || '', /ms_variant=/);
+test('la politique de confidentialité dit ce qui est effacé au retrait pour PostHog et le Pixel Meta', () => {
+  const html = readFileSync('politique-confidentialite.html', 'utf8');
+  const ligne = (debut) => html.split('\n').find((l) => l.includes('<tr><td>' + debut));
+  assert.match(ligne('Cookies PostHog'), /<code>ph_\*<\/code>[^<]*effacés de votre navigateur si vous retirez votre accord/);
+  const meta = ligne('Cookies Pixel Meta');
+  for (const nom of ['_fbp', '_fbc', '_fbleid', 'lastExternalReferrer']) assert.ok(meta.includes('<code>' + nom), nom);
+  assert.match(meta, /effacés de votre navigateur si vous retirez votre accord/);
 });
