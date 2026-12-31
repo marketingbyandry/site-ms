@@ -62,7 +62,7 @@ function runLoader({ cookie = '' } = {}) {
 }
 
 test("consentement accorde (analytics:true) : le bundle est cree immediatement, des l'execution du script", () => {
-  const cookie = 'ms_consent=' + encodeURIComponent(JSON.stringify({ analytics: true, marketing: false }));
+  const cookie = 'ms_consent=' + encodeURIComponent(JSON.stringify({ analytics: true, marketing: false, v: 2 }));
   const { createdScripts } = runLoader({ cookie });
   assert.equal(createdScripts.length, 1, 'le bundle doit etre injecte de facon synchrone');
   assert.equal(createdScripts[0].src, 'assets/analytics.js');
@@ -107,4 +107,9 @@ test('script.onerror : une nouvelle tentative de chargement reste possible ensui
 
   windowObj.__msLoadAnalyticsScript(() => {});
   assert.equal(createdScripts.length, 2, 'une seconde tentative doit etre possible apres un echec reseau');
+});
+
+test('accord « audience » donné avant que le bandeau cite Google Analytics : rien ne charge', () => {
+  const cookie = 'ms_consent=' + encodeURIComponent(JSON.stringify({ analytics: true, marketing: true }));
+  assert.equal(runLoader({ cookie }).createdScripts.length, 0);
 });

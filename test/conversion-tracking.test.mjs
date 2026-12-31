@@ -172,7 +172,7 @@ function runConsentBanner({ cookie, gtmLoaded }) {
 }
 
 test('refus après consentement : cookies _ga* expirés (hôte et parent), puis un seul rechargement', () => {
-  const cookie = 'ms_consent=' + encodeURIComponent(JSON.stringify({ analytics: true, marketing: false })) + '; _ga=GA1.1.1; _ga_ABC123=x; autre=1';
+  const cookie = 'ms_consent=' + encodeURIComponent(JSON.stringify({ analytics: true, marketing: false, v: 2 })) + '; _ga=GA1.1.1; _ga_ABC123=x; autre=1';
   const { writes, handlers, reloads } = runConsentBanner({ cookie, gtmLoaded: true });
   handlers['ms-cookie-reject']();
   const gaWrites = writes.filter((w) => /^_ga/.test(w));
