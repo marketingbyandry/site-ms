@@ -19,3 +19,10 @@ test('le pied de page est lisible (contraste), thème clair préservé', () => {
   assert.match(css, /(^|\n)\.fbot\{color:var\(--muted\)\}/);
   assert.match(readFileSync('index.html', 'utf8'), /:root\[data-theme="light"\] \.fbot\{color:#fff\}/);
 });
+
+// Mesuré au navigateur à 390 et 360 px : sans ces règles, du texte sort de l'écran.
+test('les colonnes de l’accueil et le tableau des cookies tiennent sur un écran étroit', () => {
+  assert.match(css, /\.market-inner>\*,\.about-inner>\*\{min-width:0\}/);
+  assert.match(css, /\.legal table\{display:block;overflow-x:auto\}/);
+  assert.match(css, /@media\(max-width:380px\)\{\.about-kpis \.akpi\{padding-left:\.75rem;padding-right:\.75rem\}\}/);
+});

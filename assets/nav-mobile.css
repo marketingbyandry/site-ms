@@ -77,3 +77,8 @@ body.nav-scroll-lock{overflow:hidden}
 /* ─── Lisibilité (F-262) : pas de texte utile sous 12 px, pied de page lisible ─── */
 .ticker-item,.stag,.sl,.qs,.plb,.tbadge,.flip-hint,.photo-ph .tag,.case-card .sector,.logo-ph,.mark,.akpi-l,.res-tag,.res-label,.res-mini-read,.fbot,.fct{font-size:.75rem}
 .fbot{color:var(--muted)}
+/* La colonne ne doit pas s’élargir au-delà de l’écran à cause d’une ligne d’étiquettes. */
+.market-inner>*,.about-inner>*{min-width:0}
+@media(max-width:380px){.about-kpis .akpi{padding-left:.75rem;padding-right:.75rem}}
+/* Tableau des cookies : il défile au lieu de sortir de l’écran. */
+.legal table{display:block;overflow-x:auto}
