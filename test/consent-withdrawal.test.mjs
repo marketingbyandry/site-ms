@@ -73,7 +73,7 @@ function page({ consent, trackers = true, optedOut = false, gtm = false, blocked
   };
 }
 
-const ALL = { analytics: true, marketing: true };
+const ALL = { analytics: true, marketing: true, v: 2 };
 
 test('tout refuser : PostHog et Pixel coupés avant un unique rechargement, traces effacées', () => {
   const p = page({ consent: ALL });
@@ -146,4 +146,52 @@ test('stockage bloqué par le navigateur : le retrait aboutit quand même', () =
   p.reject();
   assert.equal(p.log.at(-1), 'reload');
   assert.deepEqual(Object.keys(p.jar).sort(), ['ms_consent', 'ms_ref']);
+});
+
+// Version du consentement : un accord antérieur à l'ajout de Google Analytics est redemandé.
+function visite(consent) {
+  const jar = consent ? { ms_consent: encodeURIComponent(JSON.stringify(consent)) } : {};
+  let banner = null;
+  const handlers = {};
+  const document = {
+    readyState: 'complete',
+    get cookie() { return Object.entries(jar).map(([k, v]) => `${k}=${v}`).join('; '); },
+    set cookie(v) { const [name, value] = v.split(';')[0].split('='); jar[name] = value; },
+    getElementById: (id) => (id === 'ms-cookie-banner' || id === 'ms-cookie-style' ? null
+      : { addEventListener: (_, fn) => { handlers[id] = fn; }, remove() {} }),
+    createElement: (tag) => ({ tag, setAttribute() {}, set innerHTML(v) { this.html = v; }, get innerHTML() { return this.html; } }),
+    body: { appendChild: (el) => { banner = el; } },
+    head: { appendChild: (el) => { document.style = el.textContent; } }
+  };
+  const window = {};
+  vm.runInContext(SOURCE, vm.createContext({ window, document, location: { hostname: 'cabinetms.fr', reload() {} } }));
+  return { banner: () => banner, jar, handlers, document, window };
+}
+
+for (const [nom, consent, redemande] of [
+  ['ancien accord aux deux', { analytics: true, marketing: true }, true],
+  ['ancien accord audience seule', { analytics: true, marketing: false }, true],
+  ['ancien refus', { analytics: false, marketing: false }, false],
+  ['ancien refus d’audience, publicité acceptée', { analytics: false, marketing: true }, false],
+  ['accord actuel', { analytics: true, marketing: true, v: 2 }, false]
+]) {
+  test(`${nom} : bandeau ${redemande ? 'réaffiché' : 'non réaffiché'}`, () => {
+    assert.equal(visite(consent).banner() !== null, redemande);
+  });
+}
+
+test('la nouvelle réponse est versionnée : elle n’est plus redemandée ensuite', () => {
+  const p = visite({ analytics: true, marketing: true });
+  p.handlers['ms-cookie-accept']();
+  assert.equal(JSON.parse(decodeURIComponent(p.jar.ms_consent)).v, 2);
+});
+
+test('« Tout refuser » est un bouton au même niveau et au même format qu’« Accepter »', () => {
+  const p = visite(null);
+  const actions = p.banner().innerHTML.split('<div id="ms-cookie-actions">')[1];
+  assert.match(actions, /<button type="button" class="choice" id="ms-cookie-reject">Tout refuser<\/button>/);
+  assert.match(actions, /<button type="button" class="choice" id="ms-cookie-accept">Accepter<\/button>/);
+  assert.doesNotMatch(p.document.style, /button\.(accept|reject)\{/);
+  assert.match(p.document.style, /#ms-cookie-actions button\.choice\{[^}]*background:#4cde80/);
+  assert.match(p.document.style, /#ms-cookie-actions button:focus-visible\{[^}]*outline:/);
 });

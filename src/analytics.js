@@ -1,5 +1,5 @@
 import posthog from 'posthog-js';
-import { readCookie, ctaLabel, loadGtm } from './analytics-helpers.mjs';
+import { readCookie, ctaLabel, loadGtm, updateAdConsent } from './analytics-helpers.mjs';
 
 // RGPD/CNIL: PostHog et le Pixel Meta capturent tous deux des donnees de
 // navigation (pages vues, clics, identifiant persistant) — ce n'est pas une
@@ -116,7 +116,9 @@ function initAnalytics(consent) {
   }
   if (consent.analytics && !gtmInitialised) {
     gtmInitialised = true;
-    loadGtm(window, document, GTM_ID);
+    loadGtm(window, document, GTM_ID, consent.marketing === true);
+  } else if (consent.marketing) {
+    updateAdConsent(window);
   }
   if (consent.marketing && !metaPixelInitialised) {
     metaPixelInitialised = true;
