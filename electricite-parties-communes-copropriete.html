@@ -3,6 +3,7 @@
 <head>
 <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <meta charset="UTF-8">
+<script defer src="assets/analytics-loader.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -337,6 +338,7 @@ footer a { color: var(--teal-bright); text-decoration: none; }
     SIREN 752 139 477
   </p>
   <div google-add-preferred-source-btn data-theme="dark"></div>
+  <p><a href="#" onclick="window.msOpenCookieBanner&&window.msOpenCookieBanner();return false;">Gérer les cookies</a></p>
 </footer>
 
 <!-- partial:floating-cta --><div class="floating-cta" id="floating-cta">
@@ -365,5 +367,6 @@ const photoObs = new IntersectionObserver(entries => {
 document.querySelectorAll('.photo-ph').forEach(el => photoObs.observe(el));
 </script>
 <script defer src="assets/speed-insights.js"></script>
+<script defer src="assets/cookie-consent.js"></script>
 </body>
 </html>
