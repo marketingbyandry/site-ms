@@ -20,7 +20,7 @@ for (const file of PAGES) {
   test(`${file} : le texte de la section #upload ne renvoie plus à un formulaire « ci-contre »`, () => {
     const html = readFileSync(file, 'utf8');
     assert.doesNotMatch(html, /Remplissez le formulaire ci-contre/);
-    assert.match(html, /en 1 minute, sans engagement/);
+    assert.match(html, /Transmettez votre facture avec le bouton ci-contre/);
   });
 }
 
