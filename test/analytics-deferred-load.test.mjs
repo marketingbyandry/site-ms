@@ -74,7 +74,7 @@ function runCookieConsent({ cookie = '', readyState = 'complete', loadAnalyticsS
   };
   windowObj.addEventListener = function () {};
 
-  const context = { window: windowObj, document: documentObj, setTimeout, console };
+  const context = { window: windowObj, document: documentObj, setTimeout, console, location: { hostname: 'cabinetms.fr', reload() {} } };
   vm.createContext(context);
   vm.runInContext(source, context);
 
@@ -82,7 +82,7 @@ function runCookieConsent({ cookie = '', readyState = 'complete', loadAnalyticsS
 }
 
 test('consentement deja accorde : cookie-consent.js ne cree pas le bandeau et ne recharge pas le bundle lui-meme', () => {
-  const cookie = 'ms_consent=' + encodeURIComponent(JSON.stringify({ analytics: true, marketing: false }));
+  const cookie = 'ms_consent=' + encodeURIComponent(JSON.stringify({ analytics: true, marketing: false, v: 2 }));
   const { byId, loadCalls } = runCookieConsent({ cookie });
 
   assert.equal(Object.keys(byId).length, 0, "le bandeau ne doit pas etre affiche si un consentement existe deja");

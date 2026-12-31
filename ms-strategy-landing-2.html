@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-THZKG49X');</script>
-<!-- End Google Tag Manager -->
 <!-- Analytics (PostHog + Pixel Meta) : charges uniquement apres consentement
      au bandeau cookies. Ce loader doit rester avant le script du bandeau. -->
 <script defer src="assets/analytics-loader.js"></script>
@@ -209,10 +202,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-THZKG49X"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <header class="nav">
   <div class="wrap">
@@ -438,6 +427,7 @@ function msMarketingConsent() {
 }
 
 var lastTallySource = null;
+var leadPushed = false;
 
 function openTallyForm(source) {
   // Intention pour le retargeting Meta (consentement marketing uniquement).
@@ -446,6 +436,7 @@ function openTallyForm(source) {
   }
   // Funnel PostHog : window.posthog n'existe que sous consentement analytics.
   lastTallySource = source;
+  leadPushed = false;
   if (window.posthog) window.posthog.capture('tally_form_opened', { source: source });
 
   const hiddenFields = { source };
@@ -463,7 +454,25 @@ function openTallyForm(source) {
    send_instantly + sendBeacon l'expedie avant la redirection.
    RGPD : rien n'est envoye a Meta sans consentement marketing.
    ════════════════════════════════════════ */
+// generate_lead exige le consentement analytics actuel : un retrait sans rechargement
+// laisserait sinon dataLayer en place.
+function msAnalyticsConsent() {
+  var match = document.cookie.match(/(?:^|;\s*)ms_consent=([^;]*)/);
+  if (!match) return false;
+  try {
+    return JSON.parse(decodeURIComponent(match[1])).analytics === true;
+  } catch (e) {
+    return false;
+  }
+}
+
 function onTallySubmit(payload) {
+  // Une seule poussee par envoi. Sans GTM (pas de consentement), dataLayer n'existe pas.
+  // Aucune donnee personnelle : seulement la source et la campagne.
+  if (window.dataLayer && msAnalyticsConsent() && !leadPushed) {
+    leadPushed = true;
+    window.dataLayer.push({ event: 'generate_lead', source: lastTallySource, camp: window.msCamp || null });
+  }
   if (window.posthog) window.posthog.capture('lead_submitted', { source: lastTallySource }, { send_instantly: true, transport: 'sendBeacon' });
 
   if (!msMarketingConsent()) return;

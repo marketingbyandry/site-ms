@@ -53,6 +53,8 @@
     if (
       typeof consent.analytics === 'boolean' &&
       typeof consent.marketing === 'boolean' &&
+      // Même règle que cookie-consent.js : un accord « audience » d'avant la version 2 est redemandé.
+      (consent.v === 2 || !consent.analytics) &&
       (consent.analytics || consent.marketing)
     ) {
       loadAnalyticsScript(function () {
