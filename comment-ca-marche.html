@@ -36,6 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,301,400,401,500,501,700,701,900,901&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/chantier-sections.css">
+<link rel="stylesheet" href="assets/parcours-facture.css">
 <style>
 :root{
   --teal:#1a7a8a;
@@ -252,6 +253,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- TIMELINE STEPS -->
 <section class="steps">
+  <div class="parcours" aria-hidden="true" data-pagefind-ignore>
+    <div class="parcours-piste">
+      <div class="parcours-rail"></div>
+      <div class="parcours-fait"></div>
+      <div class="parcours-doc">
+        <svg viewBox="0 0 44 56" width="44" height="56" fill="none">
+          <rect x="1" y="1" width="42" height="54" rx="4" fill="#fff" stroke="#1a7a8a" stroke-width="1.5"/>
+          <path d="M9 12h14" stroke="#0d4f5c" stroke-width="3"/>
+          <path class="doc-lignes" d="M9 22h26M9 29h26M9 36h17" stroke="#8aacb4" stroke-width="2.5"/>
+          <path class="doc-barres" d="M9 22h25M9 29h19M9 36h12" stroke="#2bb5c8" stroke-width="4"/>
+          <g class="doc-coche"><circle cx="32" cy="44" r="8" fill="#12824a"/><path d="M28 44l3 3 5-6" stroke="#fff" stroke-width="2"/></g>
+        </svg>
+      </div>
+    </div>
+    <ul class="parcours-liste">
+      <li class="parcours-item on">Facture</li>
+      <li class="parcours-item on">Appel d'offres</li>
+      <li class="parcours-item on">Comparatif</li>
+      <li class="parcours-item on">Contrat</li>
+      <li class="parcours-item on">Suivi</li>
+    </ul>
+  </div>
   <div class="step reveal">
     <div class="step-n">01</div>
     <div>
@@ -440,6 +463,7 @@ function faq(el) {
   if (!open) el.classList.add('open');
 }
 </script>
+<script defer src="assets/parcours-facture.js"></script>
 <script defer src="assets/speed-insights.js"></script>
 <script defer src="assets/cookie-consent.js"></script>
 </body>

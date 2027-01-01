@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build:analytics": "node scripts/build-analytics.mjs",
+    "build:parcours": "node scripts/build-parcours-facture.mjs",
     "build:partials": "node scripts/build-partials.mjs",
     "build:speed-insights": "node scripts/build-speed-insights.mjs",
     "test": "node --test test/*.test.mjs",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "esbuild": "0.28.1",
+    "gsap": "3.13.0",
     "pagefind": "1.5.2",
     "posthog-js": "1.411.0"
   }
