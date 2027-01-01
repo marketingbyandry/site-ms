@@ -17,6 +17,12 @@
       "avgPriceEurPerMWh": 149.75,
       "source": "ENTSO-E Transparency Platform",
       "fetchedAt": "2026-10-01T12:19:16.045Z"
+    },
+    {
+      "period": "2026-12",
+      "avgPriceEurPerMWh": 170.38,
+      "source": "ENTSO-E Transparency Platform",
+      "fetchedAt": "2027-01-01T14:26:05.112Z"
     }
   ]
 }
